@@ -51,6 +51,12 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
+    // Android (Chrome): desem l'oferta d'instal·lar l'app perquè SANIT pugui
+    // mostrar el seu propi botó "Instal·la" quan toqui.
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.sanitInstal = e;
+    });
     // Treu la pantalla de càrrega quan Flutter ja ha pintat el primer fotograma.
     window.addEventListener("flutter-first-frame", function () {
       var el = document.getElementById("sanit-carrega");
